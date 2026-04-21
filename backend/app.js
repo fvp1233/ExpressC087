@@ -1,9 +1,25 @@
-import app from "./app.js";
-import "./database.js";
+import express from "express"
+import cors from 'cors'
+import cookieParser from "cookie-parser"
+import customersRoute from "./src/routes/customers.js"
+import RegistercustomersRoute from "./src/routes/registerCustomer.js"
+import loginCustomerRoute from "./src/routes/loginCustomer.js"
 
-async function main() {
-    app.listen(4000)
-    console.log("Server on port 4000")
-}
+const app = express();
 
-main()
+//Instalar la libreria npm i cors
+app.use(cors({
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    credentials: true
+}))
+
+//Para que la cookie maneje cookies
+app.use(cookieParser());
+
+app.use(express.json());
+
+app.use("/api/customers",customersRoute)
+app.use("/api/registerCustomer", RegistercustomersRoute)
+app.use("/api/loginCustomer", loginCustomerRoute)
+
+export default app;
